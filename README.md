@@ -167,3 +167,7 @@ exécute lint et tests sous Python 3.11, 3.12 et 3.13.
 LEON est fourni « en l'état ». L'utilisateur est seul responsable de la licéité de ses
 recherches et de l'usage des informations obtenues. La documentation RGPD fournie
 ne constitue pas un conseil juridique.
+
+### Tests contre les vraies sources
+
+`pytest -m live` interroge réellement chaque source (les connecteurs à clé absente sont ignorés). En CI, le job « Sources réelles » le lance avec le secret GitHub `LEON_BRAVE_API_KEY` ; il est informatif et ne bloque pas les PR.
