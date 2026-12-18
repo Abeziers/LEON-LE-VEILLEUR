@@ -2,6 +2,7 @@
 
 from functools import lru_cache
 
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -29,6 +30,15 @@ class Settings(BaseSettings):
     database_path: str = "leon.db"
     retention_days: int = 30  # RGPD : purge automatique des recherches au-delà
     require_purpose: bool = True  # RGPD : finalité obligatoire pour lancer une recherche
+
+    @field_validator("*", mode="before")
+    @classmethod
+    def _strip_strings(cls, v: object) -> object:
+        # Tolère les espaces, retours à la ligne et guillemets collés par erreur autour des clés
+        if isinstance(v, str):
+            v = v.strip().strip("\"'").strip()
+            return v
+        return v
 
 
 @lru_cache
