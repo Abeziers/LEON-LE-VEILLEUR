@@ -47,7 +47,9 @@ class PersonQuery(BaseModel):
 
 class Purpose(BaseModel):
     basis: PurposeBasis
-    note: str = Field(min_length=10, max_length=1000, description="Justification de l'intérêt légitime")
+    note: str = Field(
+        min_length=10, max_length=1000, description="Justification de l'intérêt légitime"
+    )
 
 
 class SourceRef(BaseModel):
@@ -71,7 +73,7 @@ class Finding(BaseModel):
     source: SourceRef
     # Données structurées libres (ex. siren, fonction, réseau, handle...)
     attributes: dict[str, str | int | float | bool | None | list[str]] = Field(default_factory=dict)
-    # Rempli par le module de résolution d'entité (0..1) : probabilité que ça concerne la bonne personne
+    # Rempli par la résolution d'entité (0..1) : probabilité que ça concerne la bonne personne
     relevance: float | None = None
     # Rempli par la déduplication : autres sources confirmant le même élément
     also_seen_in: list[SourceRef] = Field(default_factory=list)

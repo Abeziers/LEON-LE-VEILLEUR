@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <title>LEON le Veilleur — recherche OSINT éthique</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">◉</span>
+        <div>
+          <h1>LEON le Veilleur</h1>
+          <p class="tagline">Recherche de personnes en sources ouvertes — licite, sourcée, éphémère.</p>
+        </div>
+      </div>
+      <button type="button" id="history-toggle" class="btn btn-ghost" aria-controls="history-panel" aria-expanded="false">Historique</button>
+    </div>
+  </header>
+
+  <div class="wrap layout">
+    <main id="main" class="main-col">
+      <section id="search-section" class="card" aria-labelledby="search-title">
+        <h2 id="search-title">Nouvelle recherche</h2>
+        <form id="search-form" novalidate>
+          <fieldset>
+            <legend>Personne recherchée</legend>
+            <div class="grid-2">
+              <label class="field">
+                <span>Prénom <abbr title="obligatoire">*</abbr></span>
+                <input type="text" id="first_name" name="first_name" required maxlength="100" autocomplete="off">
+              </label>
+              <label class="field">
+                <span>Nom <abbr title="obligatoire">*</abbr></span>
+                <input type="text" id="last_name" name="last_name" required maxlength="100" autocomplete="off">
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Indices (facultatifs, pour distinguer les homonymes)</legend>
+            <div class="grid-2">
+              <label class="field">
+                <span>Entreprise</span>
+                <input type="text" id="company" name="company" maxlength="200" autocomplete="off">
+              </label>
+              <label class="field">
+                <span>Ville</span>
+                <input type="text" id="city" name="city" maxlength="100" autocomplete="off">
+              </label>
+              <label class="field">
+                <span>Pays (code ISO à 2 lettres)</span>
+                <input type="text" id="country" name="country" maxlength="2" value="FR" autocomplete="off" pattern="[A-Za-z]{2}">
+              </label>
+              <label class="field">
+                <span>Mots-clés (séparés par des virgules, 10 max.)</span>
+                <input type="text" id="keywords" name="keywords" autocomplete="off" placeholder="ex. ingénieur, rugby">
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="purpose-block">
+            <legend>Finalité de la recherche <abbr title="obligatoire">*</abbr></legend>
+            <p class="hint">Le RGPD impose une finalité déterminée et légitime. Elle est consignée dans le journal d'audit.</p>
+            <label class="field">
+              <span>Base / finalité</span>
+              <select id="purpose_basis" name="purpose_basis" required>
+                <option value="">Chargement…</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Justification (10 caractères minimum)</span>
+              <textarea id="purpose_note" name="purpose_note" rows="3" minlength="10" maxlength="1000" required placeholder="ex. Vérification préalable d'un futur partenaire commercial avant signature."></textarea>
+              <small class="counter" id="note-counter" aria-live="polite">0 / 1000</small>
+            </label>
+            <label class="check">
+              <input type="checkbox" id="certify" name="certify" required>
+              <span>Je certifie disposer d'un intérêt légitime et respecter le RGPD</span>
+            </label>
+          </fieldset>
+
+          <details class="advanced">
+            <summary>Options avancées : sources interrogées</summary>
+            <div id="connectors-list" class="connectors-list">
+              <p class="muted">Chargement des connecteurs…</p>
+            </div>
+          </details>
+
+          <div id="form-errors" class="alert alert-error" role="alert" hidden></div>
+
+          <div class="form-actions">
+            <button type="submit" id="submit-btn" class="btn btn-primary">Lancer la recherche</button>
+            <span id="progress" class="progress" hidden aria-live="polite">
+              <span class="spinner" aria-hidden="true"></span>
+              <span id="progress-text">Interrogation des sources en cours… (jusqu'à ~20 s)</span>
+            </span>
+          </div>
+        </form>
+      </section>
+
+      <section id="report-section" class="report" hidden aria-labelledby="report-title"></section>
+    </main>
+
+    <aside id="history-panel" class="side-col card" aria-labelledby="history-title">
+      <div class="side-head">
+        <h2 id="history-title">Historique</h2>
+        <button type="button" id="history-refresh" class="btn btn-small btn-ghost">Actualiser</button>
+      </div>
+      <ul id="history-list" class="history-list"></ul>
+    </aside>
+  </div>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <section class="rgpd" aria-labelledby="rgpd-title">
+        <h2 id="rgpd-title">Protection des données (RGPD)</h2>
+        <p id="legal-notice" class="notice">Chargement…</p>
+        <p id="legal-retention" class="muted"></p>
+      </section>
+      <p class="muted small">LEON le Veilleur n'utilise que des API officielles et des sources publiques. Chaque résultat est attribué à sa source.</p>
+    </div>
+  </footer>
+</body>
+</html>

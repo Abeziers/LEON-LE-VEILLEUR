@@ -24,7 +24,7 @@ class Settings(BaseSettings):
 
     # --- Fonctionnement ---
     http_timeout: float = 15.0
-    user_agent: str = "LEON-le-Veilleur/0.1 (+OSINT ethique; sources publiques)"
+    user_agent: str = "LEON-le-Veilleur/0.1 (outil OSINT ethique; https://github.com/Abeziers/LEON-LE-VEILLEUR)"
     max_results_per_connector: int = 20
     database_path: str = "leon.db"
     retention_days: int = 30  # RGPD : purge automatique des recherches au-delà
